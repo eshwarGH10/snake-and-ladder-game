@@ -1,8 +1,10 @@
-const diceSound = new Audio("../assets/sounds/dice.mp3");
-const moveSound = new Audio("../assets/sounds/move.mp3");
-const ladderSound = new Audio("../assets/sounds/ladder.mp3");
-const snakeSound = new Audio("../assets/sounds/snake.mp3");
-const winSound = new Audio("../assets/sounds/win.mp3");
+const BASE = "/snake-and-ladder-game/assets/sounds/";
+
+const diceSound = new Audio(BASE + "dice.mp3");
+const moveSound = new Audio(BASE + "move.mp3");
+const ladderSound = new Audio(BASE + "ladder.mp3");
+const snakeSound = new Audio(BASE + "snake.mp3");
+const winSound = new Audio(BASE + "win.mp3");
 
 moveSound.volume = 0.35;
 diceSound.volume = 0.7;
@@ -10,27 +12,27 @@ ladderSound.volume = 0.7;
 snakeSound.volume = 0.7;
 winSound.volume = 0.8;
 
+function safePlay(audio) {
+  audio.currentTime = 0;
+  audio.play().catch(err => console.log("Audio error:", err));
+}
+
 export function playDice() {
-  diceSound.currentTime = 0;
-  diceSound.play();
+  safePlay(diceSound);
 }
 
 export function playMove() {
-  moveSound.currentTime = 0;
-  moveSound.play();
+  safePlay(moveSound);
 }
 
 export function playLadder() {
-  ladderSound.currentTime = 0;
-  ladderSound.play();
+  safePlay(ladderSound);
 }
 
 export function playSnake() {
-  snakeSound.currentTime = 0;
-  snakeSound.play();
+  safePlay(snakeSound);
 }
 
 export function playWin() {
-  winSound.currentTime = 0;
-  winSound.play();
+  safePlay(winSound);
 }
